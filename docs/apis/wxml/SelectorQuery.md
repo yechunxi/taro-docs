@@ -39,7 +39,7 @@ sidebar_label: SelectorQuery
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| component | `TaroGeneral.IAnyObject` | 自定义组件实例 |
+| component | `TaroGeneral.IAnyObject` | 自定义组件实例；weapp 也接受已挂载 Taro 节点（React ref.current），使用其最近原生作用域而非 DOM 子树 |
 
 #### 示例代码
 

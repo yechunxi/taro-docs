@@ -73,7 +73,9 @@ class App extends Components {
 | scaleMax | `number` | `10` | 否 | 定义缩放倍数最大值 |
 | scaleValue | `number` | `1` | 否 | 定义缩放倍数，取值范围为 0.5 - 10 |
 | animation | `boolean` | `true` | 否 | 是否使用动画 |
-| onChange | `CommonEventFunction<onChangeEventDetail>` |  | 否 | 拖动过程中触发的事件 |
+| snapThresholdX | `number` |  | 否 | X 轴边界吸附阈值，单位为 CSS px。有限非负数（含 0）启用吸附，未设置或传入 null 时关闭。 |
+| snapThresholdY | `number` |  | 否 | Y 轴边界吸附阈值，单位为 CSS px，启用规则同 X 轴。 |
+| onChange | `CommonEventFunction<onChangeEventDetail>` |  | 否 | 位置变化时触发，H5 边界吸附期间的 source 为 `snap`。 |
 | onChangeEnd | `CommonEventFunction<onChangeEventDetail>` |  | 否 | 拖动结束触发的事件 |
 | onDragStart | `CommonEventFunction` |  | 否 | 开始拖动时触发 |
 | onDragEnd | `CommonEventFunction` |  | 否 | 拖动结束时触发 |
@@ -105,7 +107,9 @@ class App extends Components {
 | MovableViewProps.scaleMax | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |  |  |
 | MovableViewProps.scaleValue | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |  |  |
 | MovableViewProps.animation | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |  |  |
-| MovableViewProps.onChange | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |  |  |  |
+| MovableViewProps.snapThresholdX |  |  |  |  |  | ✔️ |  |  |
+| MovableViewProps.snapThresholdY |  |  |  |  |  | ✔️ |  |  |
+| MovableViewProps.onChange | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |  |  |
 | MovableViewProps.onChangeEnd |  |  | ✔️ |  |  |  |  |  |
 | MovableViewProps.onDragStart |  |  |  |  |  |  | ✔️ |  |
 | MovableViewProps.onDragEnd |  |  |  |  |  |  | ✔️ |  |
@@ -130,6 +134,7 @@ class App extends Components {
 | touch-out-of-bounds | 超出移动范围 |
 | out-of-bounds | 超出移动范围后的回弹 |
 | friction | 惯性 |
+| snap | H5 边界吸附 |
 |  | setData |
 
 ### onChangeEventDetail
